@@ -77,24 +77,28 @@ python -m src.evaluate
 - **Citation Validation:** The pipeline verifies that the LLM only cites source IDs that were actually provided in the context.
 - **On-disk Cache:** Successful LLM responses are cached locally to minimize API costs and handle quota limits.
 
-## Results
-| Metric | Value |
-| --- | --- |
-| Source-in-top-3 (Answerable) | 6/6 (100.0%) |
-| Refusal Accuracy | 2/2 (100.0%) |
-| Supported Rate | draft labels by AI assistant, pending my human review |
-| Mean Latency | 14.65s |
+## Results (held-out evaluation, n = 10)
 
-*Note: Results computed over 8 of 10 completed questions (eval-08, eval-10 failed with provider errors).*
+**Run status: 6 of 10 held-out questions completed on the official model.**
+The remaining 4 (eval-07 to eval-10, all unsupported/ambiguous questions) could not be run because the free-tier daily limit (20 requests/day/model) was reached; they are reported as `not_run`/`provider_error`, not as passed or failed.
 
-## Status and Known Gaps
-- **Security Audit:** The git history was recreated after a secret was found in an early commit and the key was rotated.
-- **Quota Limits:** The free-tier daily limit (20 requests/day, 429) interrupted the dev rerun and the first eval attempts.
-- **Reliability Fixes:** After the freeze, a retry loop and 429-aware handling were added to [answerer.py](file:///d:/ForwardDeployEnginerSkill/Task2/src/answerer.py) and `load_dotenv(override=True)` to [config.py](file:///d:/ForwardDeployEnginerSkill/Task2/src/config.py) as reliability fixes, with no change to prompts, retrieval settings, or thresholds.
-- **Settings:** `MAX_RETRIES=2`.
-- **Model Key:** Later runs used a key from a second Google account with the same model, prompt, and settings.
-- **Corpus:** The knowledge base is a static snapshot of MIT Registrar pages from 2026-12-13.
-- **Dev Status:** Dev questions that ended in provider_error (dev-06, dev-07, dev-08, dev-09, dev-10) were not completed after the prompt tweak.
+| Metric (over the 6 completed questions) | Result |
+|---|---|
+| Expected source in top-3 (answerable) | 6 / 6 |
+| Refusal / clarification accuracy | 0 / 0 (completed only) |
+| Invalid citations | 0 |
+| Mean latency (s) | 13.19s |
+| Answer supported (AI-drafted, human-reviewed) | 6 / 6 |
+
+**Fallback behaviour evidence:** on the dev split, unsupported and ambiguous questions received a clear refusal (see [answers_dev.json](file:///d:/ForwardDeployEnginerSkill/Task2/outputs/answers_dev.json)); the threshold gate and refusal paths are covered by unit tests ([test_answerer.py](file:///d:/ForwardDeployEnginerSkill/Task2/tests/test_answerer.py)). Held-out confirmation of this behaviour is pending (4 questions not run).
+
+## Status and known gaps
+- A secret was found in an early commit; the key was rotated and git history recreated.
+- Free-tier daily limit interrupted the dev rerun and the first eval attempts.
+- Transient 503/504 errors affected two questions on one run; they were retried.
+- After the freeze, reliability fixes (retry loop, 429 handling, cache of all completed statuses, `load_dotenv(override=True)`) were added; no prompt, retrieval or threshold change.
+- Eval is incomplete (6/10). Percentages over 6 questions are very noisy.
+- Corpus is a snapshot from 2026-12-13; dates may have changed.
 
 ## Labeling Rubric
 - **Supported:** 1 if every claim in the answer appears in a cited chunk; 0 otherwise.
