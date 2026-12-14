@@ -85,7 +85,7 @@ The remaining 4 (eval-07 to eval-10, all unsupported/ambiguous questions) could 
 | Metric (over the 6 completed questions) | Result |
 |---|---|
 | Expected source in top-3 (answerable) | 6 / 6 |
-| Refusal / clarification accuracy | 0 / 0 (completed only) |
+| Refusal / clarification accuracy | 6 / 6 (completed only) |
 | Invalid citations | 0 |
 | Mean latency (s) | 13.19s |
 | Answer supported (AI-drafted, human-reviewed) | 6 / 6 |

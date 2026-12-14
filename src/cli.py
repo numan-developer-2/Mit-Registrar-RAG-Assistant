@@ -4,6 +4,8 @@ import pandas as pd
 import os
 from src.answerer import Answerer
 
+import utils.transport
+import utils.session
 def main():
     parser = argparse.ArgumentParser(description="University Information Assistant CLI")
     subparsers = parser.add_subparsers(dest="command")
