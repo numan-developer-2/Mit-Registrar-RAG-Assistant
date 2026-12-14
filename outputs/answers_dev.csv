@@ -1,0 +1,11 @@
+id,question,retrieved_ids,scores,answer,citations,status,latency
+dev-01,When is the fall 2026 Registration Day?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,33.00445419999596
+dev-02,What are the two steps for registering for classes?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,31.562232900003437
+dev-03,When is the last day of fall 2026 classes?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,31.48730420001084
+dev-04,How do I clear a registration hold?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,58.67265989999578
+dev-05,mujhe batao fall 2026 ka classes kab start ho raha hai?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,5.3003503999934765
+dev-06,What are the key events in mid-October 2026?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,60.29995499999495
+dev-07,What is the price of a student parking permit?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error,35.866903200003435
+dev-08,Where can I find the final exam room for 6.001?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error_429,3.6049496000050567
+dev-09,When is the registration deadline?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error_429,0.4222825000033481
+dev-10,When does spring 2027 registration begin?,,,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,provider_error_429,0.586399399995571

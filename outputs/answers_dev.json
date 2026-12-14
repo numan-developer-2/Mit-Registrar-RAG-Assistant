@@ -1,0 +1,72 @@
+[
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 33.00445419999596,
+    "id": "dev-01",
+    "question": "When is the fall 2026 Registration Day?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 31.562232900003437,
+    "id": "dev-02",
+    "question": "What are the two steps for registering for classes?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 31.48730420001084,
+    "id": "dev-03",
+    "question": "When is the last day of fall 2026 classes?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 58.67265989999578,
+    "id": "dev-04",
+    "question": "How do I clear a registration hold?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 5.3003503999934765,
+    "id": "dev-05",
+    "question": "mujhe batao fall 2026 ka classes kab start ho raha hai?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 60.29995499999495,
+    "id": "dev-06",
+    "question": "What are the key events in mid-October 2026?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 35.866903200003435,
+    "id": "dev-07",
+    "question": "What is the price of a student parking permit?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error_429",
+    "latency": 3.6049496000050567,
+    "id": "dev-08",
+    "question": "Where can I find the final exam room for 6.001?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error_429",
+    "latency": 0.4222825000033481,
+    "id": "dev-09",
+    "question": "When is the registration deadline?"
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error_429",
+    "latency": 0.586399399995571,
+    "id": "dev-10",
+    "question": "When does spring 2027 registration begin?"
+  }
+]

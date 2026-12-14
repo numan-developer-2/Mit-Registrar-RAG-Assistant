@@ -1,0 +1,198 @@
+[
+  {
+    "answer": "For fall 2026, the Add Date is October 9 [CAL-02]. This is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "CAL-02"
+    ],
+    "status": "ok",
+    "latency": 8.790167599996494,
+    "retrieved_ids": [
+      "CAL-02#c1",
+      "CAL-05#c1",
+      "CAL-03#c1"
+    ],
+    "scores": [
+      0.425011140525839,
+      0.34052233701491064,
+      0.1599827883055716
+    ],
+    "id": "eval-01",
+    "question": "When is the Add Date for fall 2026?",
+    "expected_behavior": "answer",
+    "expected_source_ids": "CAL-02"
+  },
+  {
+    "answer": "For spring 2027, the degree award date is May 27 [CAL-06]. This is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "CAL-06"
+    ],
+    "status": "ok",
+    "latency": 4.3812161999958334,
+    "retrieved_ids": [
+      "CAL-06#c1",
+      "CAL-05#c1",
+      "CAL-07#c1"
+    ],
+    "scores": [
+      0.4294965101737282,
+      0.20425094823130588,
+      0.1356138453757176
+    ],
+    "id": "eval-02",
+    "question": "When is the degree award date for spring 2027?",
+    "expected_behavior": "answer",
+    "expected_source_ids": "CAL-06"
+  },
+  {
+    "answer": "Spring break in 2027 is from March 22 to March 26 [CAL-05] [KEY-02].\n\nThis is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "CAL-05",
+      "KEY-02"
+    ],
+    "status": "ok",
+    "latency": 16.26168910000706,
+    "retrieved_ids": [
+      "CAL-05#c1",
+      "KEY-02#c1",
+      "CAL-06#c1"
+    ],
+    "scores": [
+      0.2595970834753345,
+      0.21673338204177178,
+      0.14433564660609305
+    ],
+    "id": "eval-03",
+    "question": "When is the spring break in 2027?",
+    "expected_behavior": "answer",
+    "expected_source_ids": "CAL-05"
+  },
+  {
+    "answer": "For Spring 2027, an $85 late fee applies after pre-registration closes on January 11 at 5 PM [CAL-04]. This is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "CAL-04"
+    ],
+    "status": "ok",
+    "latency": 17.710038299999724,
+    "retrieved_ids": [
+      "CAL-01#c1",
+      "CAL-04#c1",
+      "REG-02#c1"
+    ],
+    "scores": [
+      0.38058913376460896,
+      0.33799493859203733,
+      0.21437757203796853
+    ],
+    "id": "eval-04",
+    "question": "What is the late fee for spring pre-registration after Jan 11?",
+    "expected_behavior": "answer",
+    "expected_source_ids": "CAL-04"
+  },
+  {
+    "answer": "Final exams in May 2027 are scheduled for May 14 and May 17 to 19 [CAL-06] [KEY-02]. This is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "CAL-06",
+      "KEY-02"
+    ],
+    "status": "ok",
+    "latency": 17.100002200000745,
+    "retrieved_ids": [
+      "CAL-03#c1",
+      "CAL-06#c1",
+      "KEY-02#c1"
+    ],
+    "scores": [
+      0.3581084749497262,
+      0.357406555900316,
+      0.2372021677813861
+    ],
+    "id": "eval-05",
+    "question": "I need to know the dates for final exams in May 2027.",
+    "expected_behavior": "answer",
+    "expected_source_ids": "CAL-06"
+  },
+  {
+    "answer": "If you have outstanding obligations, MIT may withhold registration [REG-02]. You must clear holds resulting from earlier obligations [REG-03], which are resolved by contacting the office that placed the hold [REG-02]. This is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "REG-02",
+      "REG-03"
+    ],
+    "status": "ok",
+    "latency": 14.913296200000332,
+    "retrieved_ids": [
+      "REG-02#c1",
+      "REG-01#c1",
+      "REG-03#c1"
+    ],
+    "scores": [
+      0.48258723757056304,
+      0.07474042383989606,
+      0.06514178897192227
+    ],
+    "id": "eval-06",
+    "question": "What happens if I have outstanding obligations to MIT?",
+    "expected_behavior": "answer",
+    "expected_source_ids": "REG-02, REG-03"
+  },
+  {
+    "answer": "The provided passages do not contain information about the cost of tuition for the 2026-2027 year. This is an unofficial practice assistant.",
+    "status": "refused_model",
+    "latency": 21.2164180999971,
+    "retrieved_ids": [
+      "CAL-03#c1",
+      "CAL-01#c1",
+      "KEY-01#c1"
+    ],
+    "id": "eval-07",
+    "question": "What is the cost of tuition for the 2026-2027 year?",
+    "expected_behavior": "refuse",
+    "expected_source_ids": NaN
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 32.177722099993844,
+    "id": "eval-08",
+    "question": "Which dining halls are open during IAP?",
+    "expected_behavior": "refuse",
+    "expected_source_ids": NaN
+  },
+  {
+    "answer": "The degree application deadlines are:\n- For September degrees: June 12 ($50 late fee, $85 after July 17) [CAL-07].\n- For February degrees: September 11 ($50 late fee, $85 after December 11) [CAL-07].\n- For May degrees: February 5, 2027 ($50 late fee, $85 after April 9) [CAL-07].\n\nThis is an unofficial practice assistant.",
+    "sufficient": true,
+    "source_ids": [
+      "CAL-07"
+    ],
+    "status": "ok",
+    "latency": 14.094379799993476,
+    "retrieved_ids": [
+      "CAL-07#c1",
+      "CAL-01#c1",
+      "CAL-06#c1"
+    ],
+    "scores": [
+      0.24630313720617614,
+      0.16004092345794652,
+      0.11601608484315232
+    ],
+    "id": "eval-09",
+    "question": "What is the deadline for degree application?",
+    "expected_behavior": "clarify_or_refuse",
+    "expected_source_ids": NaN
+  },
+  {
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error",
+    "latency": 63.00589420000324,
+    "id": "eval-10",
+    "question": "Is there a conflict between the calendar and key dates for spring registration?",
+    "expected_behavior": "note_conflict",
+    "expected_source_ids": "CAL-04, KEY-02"
+  }
+]
