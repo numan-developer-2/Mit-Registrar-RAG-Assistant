@@ -45,9 +45,33 @@ def evaluate():
             provider_error_count += 1
             stop_early = True
             print(f"[{row['id']}] Status: provider_error_429 - Stopping early")
-        elif res.get("status") == "provider_error":
-            provider_error_count += 1
-            print(f"[{row['id']}] Status: provider_error - Continuing")
+        elif res.get("status") in ["provider_error", "provider_error_503", "provider_error_504"]:
+            # Retry transient errors up to 2 more times (total 3 attempts)
+            retry_success = False
+            for attempt in range(2):
+                print(f"[{row['id']}] Transient error ({res.get('status')}) - Retrying in 30s (Attempt {attempt+1}/2)...")
+                time.sleep(30)
+                res = answerer.answer(question)
+                res["id"] = row["id"]
+                res["question"] = question
+                res["expected_behavior"] = row["expected_behavior"]
+                res["expected_source_ids"] = row["expected_source_ids"]
+                if res.get("status") not in ["provider_error", "provider_error_503", "provider_error_504", "provider_error_429"]:
+                    retry_success = True
+                    break
+                elif res.get("status") == "provider_error_429":
+                    stop_early = True
+                    break
+            
+            if retry_success:
+                completed_count += 1
+                print(f"[{res['id']}] Status: {res['status']} (after retry)")
+            else:
+                provider_error_count += 1
+                if res.get("status") == "provider_error_429":
+                    print(f"[{row['id']}] Status: provider_error_429 - Stopping early")
+                else:
+                    print(f"[{row['id']}] Status: provider_error - Giving up")
         else:
             completed_count += 1
             print(f"[{res['id']}] Status: {res['status']}")
@@ -63,7 +87,7 @@ def evaluate():
     is_complete_run = (completed_count == len(eval_df))
     
     # Calculate metrics ONLY over completed questions
-    completed_results = [r for r in results if r.get("status") not in ["provider_error", "provider_error_429", "not_run"]]
+    completed_results = [r for r in results if r.get("status") not in ["provider_error", "provider_error_429", "provider_error_503", "provider_error_504", "not_run"]]
     
     metrics = {
         "total": len(eval_df),
@@ -83,7 +107,7 @@ def evaluate():
 
     for r in results:
         # Skip metrics for provider_error or not_run
-        if r.get("status") in ["provider_error", "provider_error_429", "not_run"]:
+        if r.get("status") in ["provider_error", "provider_error_429", "provider_error_503", "provider_error_504", "not_run"]:
             continue
             
         if "latency" in r:
@@ -125,9 +149,9 @@ def evaluate():
         manual_labels.append({
             "id": r["id"],
             "question": r["question"],
-            "answer": r["answer"],
-            "cited_source_ids": ", ".join(r.get("source_ids", [])),
-            "cited_chunk_text": " | ".join(r.get("retrieved_ids", [])), # Placeholder for real text if needed
+            "answer": r["answer"] if r["answer"] else "none (provider_error)",
+            "cited_source_ids": ", ".join(r.get("source_ids", [])) if r.get("source_ids") else "none",
+            "cited_chunk_text": " | ".join(r.get("retrieved_ids", [])) if r.get("retrieved_ids") else "none",
             "supported": "",
             "reason": ""
         })
@@ -146,8 +170,7 @@ def evaluate():
     }
 
     # Save outputs/manual_labels.csv
-    if is_complete_run:
-        pd.DataFrame(manual_labels).to_csv("outputs/manual_labels.csv", index=False)
+    pd.DataFrame(manual_labels).to_csv("outputs/manual_labels.csv", index=False)
     
     # Generate reports/comparison_report.md
     report_header = "# Final Evaluation Report\n"

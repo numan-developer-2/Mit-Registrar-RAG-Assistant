@@ -88,11 +88,17 @@ python -m src.evaluate
 *Note: Results computed over 8 of 10 completed questions (eval-08, eval-10 failed with provider errors).*
 
 ## Status and Known Gaps
-- **Security Audit:** The git history was recreated from scratch after an API key was found in an early committed version of `.env.example` (key has been rotated).
-- **Quota Limits:** The free-tier daily limit (20 requests/day) for `gemini-3.8-flash` on the first project account interrupted the post-tweak dev re-run and the first evaluation attempts on 2026-12-14. Later runs used a key from a second Google account with the same model, prompt, and frozen settings.
-- **Reliability:** `MAX_RETRIES=2` was added to the answerer pipeline after the prompt freeze to improve stability against transient network errors without consuming excessive quota.
+- **Security Audit:** The git history was recreated after a secret was found in an early commit and the key was rotated.
+- **Quota Limits:** The free-tier daily limit (20 requests/day, 429) interrupted the dev rerun and the first eval attempts.
+- **Reliability Fixes:** After the freeze, a retry loop and 429-aware handling were added to [answerer.py](file:///d:/ForwardDeployEnginerSkill/Task2/src/answerer.py) and `load_dotenv(override=True)` to [config.py](file:///d:/ForwardDeployEnginerSkill/Task2/src/config.py) as reliability fixes, with no change to prompts, retrieval settings, or thresholds.
+- **Settings:** `MAX_RETRIES=2`.
+- **Model Key:** Later runs used a key from a second Google account with the same model, prompt, and settings.
 - **Corpus:** The knowledge base is a static snapshot of MIT Registrar pages from 2026-12-13.
-- **TF-IDF Limitations:** Weak on semantic paraphrasing; "Registration Day" vs "Reg Day" works, but complex conceptual queries might fail.
+- **Dev Status:** Dev questions that ended in provider_error (dev-06, dev-07, dev-08, dev-09, dev-10) were not completed after the prompt tweak.
+
+## Labeling Rubric
+- **Supported:** 1 if every claim in the answer appears in a cited chunk; 0 otherwise.
+- **Refusals/Clarifications:** 1 only if it makes no unsupported factual claim and correctly identifies that the information is missing or ambiguous. If a question was answerable but the model refused, mark 0.
 
 ## Future Work (Week 3)
 - Replace TF-IDF with dense embeddings (e.g., `text-embedding-004`).

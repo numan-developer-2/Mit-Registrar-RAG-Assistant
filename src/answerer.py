@@ -52,7 +52,7 @@ class Answerer:
         return None
 
     def _save_to_cache(self, key: str, data: Dict):
-        if data.get("status") in ["provider_error", "provider_error_429"]:
+        if data.get("status") in ["provider_error", "provider_error_429", "provider_error_503", "provider_error_504"]:
             return
         cache_path = os.path.join(self.cache_dir, f"{key}.json")
         with open(cache_path, "w") as f:
@@ -86,12 +86,17 @@ class Answerer:
             except Exception as e:
                 err_msg = str(e).lower()
                 is_429 = "429" in err_msg or "quota" in err_msg or "rate limit" in err_msg
+                is_503 = "503" in err_msg or "unavailable" in err_msg
+                is_504 = "504" in err_msg or "timeout" in err_msg or "deadline" in err_msg
                 logger.warning(f"LLM call attempt {attempt+1} failed: {e}")
                 if attempt < MAX_RETRIES - 1 and not is_429:
                     wait_time = 2 ** attempt # Simple exponential backoff
                     time.sleep(wait_time)
                 else:
-                    status = "provider_error_429" if is_429 else "provider_error"
+                    if is_429: status = "provider_error_429"
+                    elif is_503: status = "provider_error_503"
+                    elif is_504: status = "provider_error_504"
+                    else: status = "provider_error"
                     return None, status, time.perf_counter() - start_time
         
         return None, "provider_error", time.perf_counter() - start_time

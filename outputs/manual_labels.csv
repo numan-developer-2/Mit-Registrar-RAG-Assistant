@@ -1,2 +1,9 @@
 id,question,answer,cited_source_ids,cited_chunk_text,supported,reason
-eval-01,When is the Add Date for fall 2026?,"I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",,,,
+eval-01,When is the Add Date for fall 2026?,"For fall 2026, the Add Date is October 9 [CAL-02]. This is an unofficial practice assistant.",CAL-02,CAL-02#c1 | CAL-05#c1 | CAL-03#c1,,
+eval-02,When is the degree award date for spring 2027?,"For spring 2027, the degree award date is May 27 [CAL-06]. This is an unofficial practice assistant.",CAL-06,CAL-06#c1 | CAL-05#c1 | CAL-07#c1,,
+eval-03,When is the spring break in 2027?,"Spring break in 2027 is from March 22 to March 26 [CAL-05] [KEY-02].
+
+This is an unofficial practice assistant.","CAL-05, KEY-02",CAL-05#c1 | KEY-02#c1 | CAL-06#c1,,
+eval-04,What is the late fee for spring pre-registration after Jan 11?,"For Spring 2027, an $85 late fee applies after pre-registration closes on January 11 at 5 PM [CAL-04]. This is an unofficial practice assistant.",CAL-04,CAL-01#c1 | CAL-04#c1 | REG-02#c1,,
+eval-05,I need to know the dates for final exams in May 2027.,Final exams in May 2027 are scheduled for May 14 and May 17 to 19 [CAL-06] [KEY-02]. This is an unofficial practice assistant.,"CAL-06, KEY-02",CAL-03#c1 | CAL-06#c1 | KEY-02#c1,,
+eval-06,What happens if I have outstanding obligations to MIT?,"If you have outstanding obligations, MIT may withhold registration [REG-02]. You must clear holds resulting from earlier obligations [REG-03], which are resolved by contacting the office that placed the hold [REG-02]. This is an unofficial practice assistant.","REG-02, REG-03",REG-02#c1 | REG-01#c1 | REG-03#c1,,

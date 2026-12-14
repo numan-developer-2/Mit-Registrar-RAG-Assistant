@@ -141,57 +141,35 @@
     "expected_source_ids": "REG-02, REG-03"
   },
   {
-    "answer": "The provided passages do not contain information about the cost of tuition for the 2026-2027 year. This is an unofficial practice assistant.",
-    "status": "refused_model",
-    "latency": 21.2164180999971,
-    "retrieved_ids": [
-      "CAL-03#c1",
-      "CAL-01#c1",
-      "KEY-01#c1"
-    ],
+    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
+    "status": "provider_error_429",
+    "latency": 35.403700599999866,
     "id": "eval-07",
     "question": "What is the cost of tuition for the 2026-2027 year?",
     "expected_behavior": "refuse",
     "expected_source_ids": NaN
   },
   {
-    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
-    "status": "provider_error",
-    "latency": 32.177722099993844,
     "id": "eval-08",
     "question": "Which dining halls are open during IAP?",
+    "status": "not_run",
+    "answer": "",
     "expected_behavior": "refuse",
     "expected_source_ids": NaN
   },
   {
-    "answer": "The degree application deadlines are:\n- For September degrees: June 12 ($50 late fee, $85 after July 17) [CAL-07].\n- For February degrees: September 11 ($50 late fee, $85 after December 11) [CAL-07].\n- For May degrees: February 5, 2027 ($50 late fee, $85 after April 9) [CAL-07].\n\nThis is an unofficial practice assistant.",
-    "sufficient": true,
-    "source_ids": [
-      "CAL-07"
-    ],
-    "status": "ok",
-    "latency": 14.094379799993476,
-    "retrieved_ids": [
-      "CAL-07#c1",
-      "CAL-01#c1",
-      "CAL-06#c1"
-    ],
-    "scores": [
-      0.24630313720617614,
-      0.16004092345794652,
-      0.11601608484315232
-    ],
     "id": "eval-09",
     "question": "What is the deadline for degree application?",
+    "status": "not_run",
+    "answer": "",
     "expected_behavior": "clarify_or_refuse",
     "expected_source_ids": NaN
   },
   {
-    "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
-    "status": "provider_error",
-    "latency": 63.00589420000324,
     "id": "eval-10",
     "question": "Is there a conflict between the calendar and key dates for spring registration?",
+    "status": "not_run",
+    "answer": "",
     "expected_behavior": "note_conflict",
     "expected_source_ids": "CAL-04, KEY-02"
   }
