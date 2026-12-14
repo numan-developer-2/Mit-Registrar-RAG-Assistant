@@ -93,7 +93,13 @@ class Answerer:
                     wait_time = 2 ** attempt # Simple exponential backoff
                     time.sleep(wait_time)
                 else:
-                    if is_429: status = "provider_error_429"
+                    if is_429: 
+                        status = "provider_error_429"
+                        # Extract retry delay if possible
+                        retry_delay = "unknown"
+                        if "retry in " in err_msg:
+                            retry_delay = err_msg.split("retry in ")[1].split(".")[0]
+                        return {"retry_delay": retry_delay}, status, time.perf_counter() - start_time
                     elif is_503: status = "provider_error_503"
                     elif is_504: status = "provider_error_504"
                     else: status = "provider_error"
@@ -103,19 +109,15 @@ class Answerer:
 
     def answer(self, question: str) -> Dict:
         if not question.strip():
-            return {"answer": REFUSAL_MESSAGE, "status": "empty_query", "latency": 0}
+            res = {"answer": REFUSAL_MESSAGE, "status": "empty_query", "latency": 0}
+            # Cache empty query too
+            key_content = f"empty_query-{question}"
+            cache_key = hashlib.sha256(key_content.encode()).hexdigest()
+            self._save_to_cache(cache_key, res)
+            return res
 
         # 1. Retrieve
         top_results = self.retriever.retrieve(question, top_k=TOP_K)
-        if not top_results or top_results[0][1] < THRESHOLD:
-            return {
-                "answer": REFUSAL_MESSAGE, 
-                "status": "refused_threshold", 
-                "latency": 0,
-                "retrieved_ids": [c.chunk_id for c, s in top_results],
-                "scores": [s for c, s in top_results]
-            }
-
         retrieved_chunks = [c for c, s in top_results]
         retrieved_ids = [c.chunk_id for c in retrieved_chunks]
         
@@ -139,25 +141,41 @@ DATA PASSAGES:
 QUESTION:
 {question}
 """
-        prompt = prompt_template.format(context=context, question=question)
-
-        # 2. Cache Check (Updated with prompt template hash)
         prompt_hash = hashlib.sha256(prompt_template.encode()).hexdigest()
         cache_key = self._get_cache_key(question, retrieved_chunks, prompt_hash)
+        
+        if not top_results or top_results[0][1] < THRESHOLD:
+            res = {
+                "answer": REFUSAL_MESSAGE, 
+                "status": "refused_threshold", 
+                "latency": 0,
+                "retrieved_ids": retrieved_ids,
+                "scores": [s for c, s in top_results]
+            }
+            self._save_to_cache(cache_key, res)
+            return res
+
+        # 2. Cache Check (Updated with prompt template hash)
         cached_res = self._get_from_cache(cache_key)
         if cached_res:
-            cached_res["status"] = cached_res.get("status", "ok")
             return cached_res
 
         # 4. LLM Call
-        raw_text, status, latency = self._call_llm(prompt)
+        prompt = prompt_template.format(context=context, question=question)
+        raw_output, status, latency = self._call_llm(prompt)
         
         if status != "ok":
-            return {"answer": REFUSAL_MESSAGE, "status": status, "latency": latency}
+            res = {"answer": REFUSAL_MESSAGE, "status": status, "latency": latency}
+            if status == "provider_error_429" and isinstance(raw_output, dict):
+                res["retry_delay"] = raw_output.get("retry_delay")
+            if status not in ["provider_error", "provider_error_429", "provider_error_503", "provider_error_504"]:
+                self._save_to_cache(cache_key, res)
+            return res
 
         # 5. Parse and Validate
         try:
             # Handle potential fencing
+            raw_text = str(raw_output)
             clean_text = raw_text.strip()
             if clean_text.startswith("```json"):
                 clean_text = clean_text[7:]
@@ -177,12 +195,14 @@ QUESTION:
                 logger.warning(f"Invalid citations found: {invalid_citations}")
 
             if not validated.sufficient:
-                return {
+                res = {
                     "answer": validated.answer if validated.answer else REFUSAL_MESSAGE, 
                     "status": "refused_model", 
                     "latency": latency,
                     "retrieved_ids": retrieved_ids
                 }
+                self._save_to_cache(cache_key, res)
+                return res
 
             result = {
                 "answer": validated.answer,
@@ -194,10 +214,11 @@ QUESTION:
                 "scores": [s for c, s in top_results]
             }
             
-            if status == "ok":
-                self._save_to_cache(cache_key, result)
+            self._save_to_cache(cache_key, result)
             return result
 
         except (json.JSONDecodeError, ValidationError) as e:
             logger.error(f"Validation error: {e}")
-            return {"answer": REFUSAL_MESSAGE, "status": "bad_json" if isinstance(e, json.JSONDecodeError) else "schema_invalid", "latency": latency}
+            res = {"answer": REFUSAL_MESSAGE, "status": "bad_json" if isinstance(e, json.JSONDecodeError) else "schema_invalid", "latency": latency}
+            self._save_to_cache(cache_key, res)
+            return res

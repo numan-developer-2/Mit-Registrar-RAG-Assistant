@@ -44,7 +44,9 @@ def evaluate():
         if res.get("status") == "provider_error_429":
             provider_error_count += 1
             stop_early = True
-            print(f"[{row['id']}] Status: provider_error_429 - Stopping early")
+            retry_delay = res.get("retry_delay", "unknown")
+            print(f"[{row['id']}] Status: provider_error_429 - Stopping run")
+            print(f"Retry delay: {retry_delay}")
         elif res.get("status") in ["provider_error", "provider_error_503", "provider_error_504"]:
             # Retry transient errors up to 2 more times (total 3 attempts)
             retry_success = False
