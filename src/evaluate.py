@@ -190,7 +190,7 @@ TF-IDF Retrieval (top-{TOP_K}) + Threshold Gate + Gemini 3.8 Flash RAG Pipeline.
 | Not Run (Stopped early) | {metrics["not_run"]} |
 | Source-in-top-3 (Answerable) | {report_data["Source-in-top-3 (Answerable)"]} |
 | Refusal Accuracy | {report_data["Refusal Accuracy"]} |
-| Supported Rate | PENDING MANUAL LABELS |
+| Supported Rate | draft labels by AI assistant, pending my human review |
 | Invalid Citations | {report_data["Invalid Citations"]} |
 | Mean Latency | {report_data["Mean Latency"]} |
 | p95 Latency | {report_data["p95 Latency"]} |

@@ -143,7 +143,7 @@
   {
     "answer": "I am sorry, but I cannot answer this question with the provided information. This is an unofficial practice assistant.",
     "status": "provider_error_429",
-    "latency": 35.403700599999866,
+    "latency": 1.964190900005633,
     "id": "eval-07",
     "question": "What is the cost of tuition for the 2026-2027 year?",
     "expected_behavior": "refuse",

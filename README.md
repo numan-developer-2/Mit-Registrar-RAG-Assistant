@@ -82,7 +82,7 @@ python -m src.evaluate
 | --- | --- |
 | Source-in-top-3 (Answerable) | 6/6 (100.0%) |
 | Refusal Accuracy | 2/2 (100.0%) |
-| Supported Rate | pending manual labels |
+| Supported Rate | draft labels by AI assistant, pending my human review |
 | Mean Latency | 14.65s |
 
 *Note: Results computed over 8 of 10 completed questions (eval-08, eval-10 failed with provider errors).*
